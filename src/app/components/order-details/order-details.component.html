@@ -1,0 +1,21 @@
+<app-menu></app-menu>
+<main class="container py-4">
+  <div class="card card-body">
+    <p *ngIf="error" role="alert">Order unavailable.</p>
+    <section *ngIf="order">
+      <h2>Order #{{order.id}}</h2>
+      <p>{{order.dateCreated}} · {{order.status}}</p>
+      <table class="table">
+        <thead><tr><th>Product</th><th>Quantity</th><th>Subtotal</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let line of order.orderProducts">
+            <td>{{line.product.name}}</td><td>{{line.quantity}}</td>
+            <td>{{line.product.price * line.quantity | currency:'EUR'}}</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Total: {{order.totalOrderPrice | currency:'EUR'}}</p>
+    </section>
+    <a routerLink="/order">My orders</a>
+  </div>
+</main>

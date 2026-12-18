@@ -1,10 +1,12 @@
+import { RouterTestingModule } from '@angular/router/testing';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { TestBed, async } from '@angular/core/testing';
 import { AppComponent } from './app.component';
 
 describe('AppComponent', () => {
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [
+      imports: [RouterTestingModule, HttpClientTestingModule], declarations: [
         AppComponent
       ],
     }).compileComponents();
@@ -22,10 +24,10 @@ describe('AppComponent', () => {
     expect(app.title).toEqual('webstore-app');
   });
 
-  it('should render title', () => {
+  it('should render the router outlet', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement;
-    expect(compiled.querySelector('.content span').textContent).toContain('webstore-app app is running!');
+    expect(compiled.querySelector('router-outlet')).toBeTruthy();
   });
 });

@@ -1,48 +1,28 @@
-import {Component, OnInit} from '@angular/core';
-import {NgForm} from '@angular/forms';
-import {Order} from '../../model/order';
-import {ProductOrders} from '../../model/product-orders';
-import {CartServiceService} from '../../services/cart-service.service';
-import {HttpClient} from '@angular/common/http';
-import {ActivatedRoute, Router} from '@angular/router';
-import {AuthenticationService} from '../../services/auth.service';
-import {OrderService} from '../../services/order.service';
-import {User} from '../../model/user';
-// import {OrderService} from '../../order.service';
-
+import { Component } from '@angular/core';
+import { Router } from '@angular/router';
+import { OrderService } from '../../services/order.service';
+import { CartServiceService } from '../../services/cart-service.service';
 
 @Component({
-  templateUrl: 'checkout.component.html',
-  styleUrls: ['checkout.component.css']
+  selector: 'app-checkout',
+  templateUrl: './checkout.component.html'
 })
-export class CheckoutComponent implements OnInit{
-  orderSent = false;
-  submitted = false;
+export class CheckoutComponent {
+  pending = false;
+  error = false;
 
-  constructor( public  cartservice: CartServiceService, private http: HttpClient,
-               private route: ActivatedRoute,
-               private router: Router,
-               private authenticationService: AuthenticationService,
-               private orderservice: OrderService) {}
-  isLoggedIn = false;
-  order: any;
-  orders: ProductOrders;
-  showMsg = false;
-  user = new User();
-  msg = '';
-  ngOnInit(): void {
-
-    this.isLoggedIn = this.authenticationService.isUserLoggedIn();
-  }
-
+  constructor(public cartservice: CartServiceService, private orders: OrderService, private router: Router) {}
 
   sendOrder() {
-    this.cartservice.saveOrder();
-    this.cartservice.clear();
-    this.msg = 'Order created';
-    this.showMsg = true;
-    setTimeout(() => {
-      this.router.navigate(['/order']);
-    }, 3000);
+    if (this.pending || !this.cartservice.items.length) { return; }
+    this.pending = true;
+    this.error = false;
+    this.orders.create(this.cartservice.items).subscribe(order => {
+      this.cartservice.clear();
+      this.router.navigate(['/order-details', order.id]);
+    }, () => {
+      this.pending = false;
+      this.error = true;
+    });
   }
 }

@@ -1,8 +1,8 @@
 import { BrowserModule } from '@angular/platform-browser';
-import {Injectable, NgModule} from '@angular/core';
+import {NgModule} from '@angular/core';
 import { AppComponent } from './app.component';
 import { ProductsComponent } from './components/products/products.component';
-import {HTTP_INTERCEPTORS, HttpClientModule, HttpHandler, HttpInterceptor, HttpRequest} from '@angular/common/http';
+import {HTTP_INTERCEPTORS, HttpClientModule} from '@angular/common/http';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import { ProductDetailsComponent } from './components/product-details/product-details.component';
 import {NgxPaginationModule} from 'ngx-pagination';
@@ -23,17 +23,6 @@ import {HttpInterceptorService} from './services/http-interceptor.service';
 import { ImageComponent } from './components/image/image.component';
 import { OrderComponent } from './components/order/order.component';
 import { OrderDetailsComponent } from './components/order-details/order-details.component';
-
-@Injectable()
-export class XhrInterceptor implements HttpInterceptor {
-
-  intercept(req: HttpRequest<any>, next: HttpHandler) {
-    const xhr = req.clone({
-      headers: req.headers.set('X-Requested-With', 'XMLHttpRequest')
-    });
-    return next.handle(xhr);
-  }
-}
 
 @NgModule({
   declarations: [
@@ -72,5 +61,3 @@ export class XhrInterceptor implements HttpInterceptor {
   bootstrap: [AppComponent]
 })
 export class AppModule { }
-{
-}

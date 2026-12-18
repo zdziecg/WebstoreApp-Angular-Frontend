@@ -1,33 +1,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+<p *ngIf="error" role="alert">Could not load products.</p>
   <app-menu></app-menu>
 
-<div class="w3-row ">
-  <div class="w3-quarter w3-container">
+<div class="row mx-0">
+  <div class="col-md-3">
 
     <button type="button" class="btn btn-outline-dark btn-lg btn-block disabled">
       Category:
     </button>
-    <button type="button" class="btn btn-outline-dark btn-lg btn-block"(click)="getAllProducts()" >
+    <button type="button" class="btn btn-outline-dark btn-lg btn-block"(click)="load()" >
       All
     </button>
-    <button type="button" class="btn btn-outline-dark btn-lg btn-block" (click)="getProductsByCategory('Electronics')" >
+    <button type="button" class="btn btn-outline-dark btn-lg btn-block" (click)="load('Electronics')" >
       Electronics
     </button>
-    <button type="button" class="btn btn-outline-dark btn-lg btn-block"(click)="getProductsByCategory('Health')" >
+    <button type="button" class="btn btn-outline-dark btn-lg btn-block"(click)="load('Health')" >
       Health
     </button>
-    <button type="button" class="btn btn-outline-dark btn-lg btn-block"(click)="getProductsByCategory('Sport')" >
+    <button type="button" class="btn btn-outline-dark btn-lg btn-block"(click)="load('Sport')" >
       Sport
     </button>
-    <button type="button" class="btn btn-outline-dark btn-lg btn-block"(click)="getProductsByCategory('Fashion')" >
+    <button type="button" class="btn btn-outline-dark btn-lg btn-block"(click)="load('Fashion')" >
       Fashion
     </button>
   </div>
-  <div class="w3-threequarter w3-container">
+  <div class="col-md-9">
     <div class="card"  *ngFor="let product of products|paginate: config "
          style="width: 18rem; display: inline-block; margin-top: 20px;margin-left: 20px">
-      <img class="card-img-top" src="http://localhost:7776/images/products/{{product.productId}}.jpg" style="height: 240px" alt="Card image cap">
+      <img class="card-img-top" src="/images/products/{{product.productId}}.jpg" style="height: 240px" alt="Card image cap">
       <div class="card-body">
         <!--    <th scope="row">{{product.id}}</th>-->
         <h5 class="card-title">{{product.name}} </h5>
@@ -46,6 +46,6 @@
     </div>
   </div>
   <div class="pagination-lg">
-  <pagination-controls  class="my-pagination" (pageChange)="pageChanged($event)" style="text-align: center"></pagination-controls>
+  <pagination-controls  class="my-pagination" (pageChange)="config.currentPage = $event" style="text-align: center"></pagination-controls>
 </div>
   </div>

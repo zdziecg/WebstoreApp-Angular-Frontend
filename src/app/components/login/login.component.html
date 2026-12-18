@@ -12,7 +12,7 @@
   <div class="card m-3"  [hidden]="loginSuccess">
     <h5 class="card-header text-center">Login form</h5>
     <div class="card-body">
-      <form>
+      <form (ngSubmit)="handleLogin()">
         <div class="alert alert-warning" *ngIf='invalidLogin'>{{errorMessage}}</div>
         <div class="form-group ">
           <label for="username">User Name:</label>
@@ -25,7 +25,7 @@
                  name="password">
         </div>
         <div class="text-center">
-          <button class="btn btn-success mr-1" (click)="handleLogin()">Login</button>
+          <button class="btn btn-success mr-1" type="submit">Login</button>
           <button class="btn btn-danger" type="reset">Cancel</button>
         </div>
       </form>

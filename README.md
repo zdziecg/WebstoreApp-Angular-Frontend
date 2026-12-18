@@ -1,33 +1,37 @@
-# WebstoreApp-Angular-Frontend
-Frontend part of the web application of the full stack webstore. The backend part is available in the link: https://github.com/zdziecg/WebstoreApp-SpringBoot-Backend
+# WebstoreApp Angular frontend
 
-## Live Demo Full Stack Websore: https://zdziecg-webstore.herokuapp.com/#/
-This is a Single Page Appliaction using Spring Boot 2 and Angular 9.
+Local demonstration store built with Angular 9 and [Spring Boot](https://github.com/zdziecg/WebstoreApp-SpringBoot-Backend/tree/restore/store-stage-1). This branch reconstructs the missing TypeScript sources. It does not need the archived Heroku bundle.
 
-## WebstoreApp
+## Run locally
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 9.0.7.
+1. In the backend repository, use JDK 11 and run `mvnw.cmd package` on Windows or `sh mvnw package` on Linux. Start the server from its root:
 
-## Development server
+   ```sh
+   java -jar target/webstore-0.0.1-SNAPSHOT.jar --server.address=127.0.0.1 --spring.h2.console.enabled=false
+   ```
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+2. In this directory, with Node 24 and npm 11, run:
 
-## Code scaffolding
+   ```sh
+   npm ci --legacy-peer-deps --ignore-scripts
+   npm start
+   ```
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+3. Open http://localhost:4200 and use the seeded demo account `Test` / `Test`. Angular proxies API and product images to http://127.0.0.1:7776. To change it set `STORE_API` before starting npm. Login uses the Spring session cookie. The cart is kept in memory and resets on page reload. H2 resets when the server restarts.
 
-## Build
+Use loopback only. These legacy dependencies and demo credentials are unsuitable for public deployment. Email activation needs a configured Spring mail sender and a backend activation URL (`--store.base-url=http://localhost:7776`). No SMTP credentials are bundled.
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `--prod` flag for a production build.
+## Verification
 
-## Running unit tests
+- `npm run build` generates `static/`. For a combined local server use Spring's `--spring.resources.static-locations=file:./static/,classpath:/static/` from this directory.
+- `npm test -- --watch=false --browsers=ChromeHeadless` runs the component tests with Chrome.
+- The purchase test writes a demo order. Use a disposable backend. Start Angular with `npm start -- --host 127.0.0.1 --port 4211` and set `STORE_API` to that backend before startup. Then run the following in PowerShell from this directory:
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+  ```powershell
+  npm install --prefix ../.stage1-tools --ignore-scripts playwright-core@1.55.0
+  $env:NODE_PATH = (Resolve-Path ../.stage1-tools/node_modules).Path
+  $env:CHROME_BIN = "C:\Program Files\Google\Chrome\Application\chrome.exe"
+  node scripts/store-smoke.cjs
+  ```
 
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via [Protractor](http://www.protractortest.org/).
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI README](https://github.com/angular/angular-cli/blob/master/README.md).
+  Override `STORE_UI` to test another local frontend. The script checks catalog filtering, cart editing, rejected login, checkout failure and recovery, history and logout.

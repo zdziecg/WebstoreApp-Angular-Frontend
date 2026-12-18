@@ -14,7 +14,7 @@
 <h5 class="card-header text-center">Registration form</h5>
 <div class="card-body">
 
-  <form [formGroup]="registerForm" (ngSubmit)="registerUser()">
+  <p *ngIf="msg && !showMsg" role="alert">{{msg}}</p><form [formGroup]="registerForm" (ngSubmit)="registerUser()">
       <div class="form-group">
         <label>Username</label>
         <input type="text" formControlName="userName" class="form-control" [(ngModel)]="user.username" [ngClass]="{ 'is-invalid': submitted && f.userName.errors }" />
